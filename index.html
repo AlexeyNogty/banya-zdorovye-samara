@@ -204,10 +204,12 @@
     .booking { background:#33251c; }
     .booking .wrap { display:grid; grid-template-columns:.85fr 1.15fr; align-items:start; gap:45px; }
     .booking-copy p { margin-top:17px; color:var(--muted); max-width:32ch; }
-    .booking-form { display:grid; gap:14px; padding:24px; border:1px solid #785b44; border-radius:20px; background:#231c16; }
-    .booking-pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; min-width:0; }
+    .booking-form { display:grid; grid-template-columns:minmax(0,1fr); min-inline-size:0; gap:14px; padding:24px; border:1px solid #785b44; border-radius:20px; background:#231c16; }
+    .booking-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; min-width:0; }
     .booking-form label { display:grid; gap:5px; font-size:15px; font-weight:650; min-width:0; }
-    .booking-form input { display:block; min-width:0; width:100%; min-height:46px; border:1px solid #8a6c52; border-radius:10px; padding:9px 11px; background:#34281e; color:var(--white); font:inherit; }
+    .booking-form input { display:block; min-inline-size:0; inline-size:100%; max-inline-size:100%; min-height:46px; border:1px solid #8a6c52; border-radius:10px; padding:9px 11px; background:#34281e; color:var(--white); font:inherit; font-size:16px; }
+    .booking-form input[type="date"] { -webkit-appearance:none; appearance:none; color-scheme:dark; }
+    .booking-form input[type="date"]::-webkit-date-and-time-value { min-inline-size:0; margin:0; text-align:left; }
     .booking-form input::placeholder { color:#b9a593; }
     .booking-form input:focus-visible { outline:2px solid #f5c27c; outline-offset:2px; }
     .booking-form .button { justify-self:start; cursor:pointer; }
@@ -215,7 +217,12 @@
     .booking-form .auxiliary { font-size:13px; color:var(--muted); }
     .booking-form .form-status { font-size:14px; min-height:1.5em; color:#f1d8ac; }
     .booking-form .form-status[data-error] { color:#ffb5a2; }
-    @media (max-width:720px) { .booking .wrap,.booking-pair { grid-template-columns:1fr; gap:16px; } .booking-form { padding:18px; } }
+    @media (max-width:720px) {
+      .hero .actions { display:grid; grid-template-columns:repeat(2,minmax(0,max-content)); align-items:stretch; gap:8px; }
+      .hero .actions .button { min-inline-size:0; padding:9px clamp(9px,3vw,16px); font-size:clamp(12px,3.8vw,15px); line-height:1.2; text-align:center; }
+      .booking .wrap,.booking-pair { grid-template-columns:minmax(0,1fr); gap:16px; }
+      .booking-form { padding:18px; }
+    }
   </style>
 </head>
 <body id="top">
