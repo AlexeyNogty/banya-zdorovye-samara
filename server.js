@@ -8,7 +8,7 @@ const { join } = require('node:path');
 const page = readFileSync(join(__dirname, 'index.html'));
 const version = '"' + createHash('sha256').update(page).digest('hex') + '"';
 const securityHeaders = {
-  'Content-Security-Policy': "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+  'Content-Security-Policy': "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-ErDEptMvKgVMbUupBP51Ai/Pqy+5PPdOpFDY6czKhxQ='; frame-src https://yandex.ru https://yandex.com; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'X-Content-Type-Options': 'nosniff'
 };
